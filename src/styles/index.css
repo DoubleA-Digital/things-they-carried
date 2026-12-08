@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+@import './base.css';
+@import './hero.css';
+@import './nav.css';
+@import './overview.css';
+@import './analysis.css';
+@import './reflections.css';
+@import './music.css';
+@import './history.css';
+@import './finale.css';
+
+/* Design tokens, exposed to Tailwind utilities too (bg-olive, font-type, …). */
+@theme {
+  --color-olive: #454b35;
+  --color-forest: #202a21;
+  --color-parchment: #e8ddc5;
+  --color-ivory: #f5efdf;
+  --color-brown: #70543a;
+  --color-burgundy: #793d32;
+  --color-ink: #25251f;
+  --color-blueink: #314e70;
+  --color-gold: #b69a65;
+
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-type: 'Special Elite', 'Courier New', Courier, monospace;
+  --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  --font-body: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+  --font-mil: 'Oswald', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+}

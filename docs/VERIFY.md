@@ -1,53 +1,40 @@
-# Before publishing — things to verify
-
-What was checked during development, and what only the group can confirm.
+# Before submitting: things to verify
 
 ## Your group must confirm
 
-1. **Group member names.** Still the placeholder `[Group Member Names]`. Edit `groupMembers` in `src/data/site.ts`.
-2. **Quotations and page numbers.** Both passages, the `. . .` omissions, and the page numbers
-   (65–66 and 225–26) are exactly as our group supplied them. They were **not** checked against a physical
-   copy during development, so check them word for word against the copy your class used. If your class used a different edition,
-   change the page numbers in `src/data/analysis.ts` and the book entry in `src/data/citations.ts`.
-3. **Access dates.** Web sources say "Accessed 7 Dec. 2026" (when they were checked). The O'Brien interview
-   keeps your date, 4 Dec. 2026. If your teacher wants the date you viewed each source, update `research.json`.
-4. **The interview explanation.** Checked against PBS's official transcript of the 2010 NewsHour interview.
-   All three claims in it are supported:
-   - physical then emotional burdens ("the physical stuff" → "the emotional and the spiritual burdens")
-   - stories invented but "launched out of a world I once knew"
-   - "a bullet can kill the enemy, but a bullet can also produce an enemy"
+1. **Quotations and page numbers.** Both quotes, the `. . . .` omissions, and the pages
+   (Quote 1: 65–66; Quote 2: 225–226, written in MLA form as 225–26) are as our group supplied them.
+   They have **not** been checked against a physical copy. Check them word for word against the copy the class used.
+2. **Book edition in Works Cited.** It currently says `Mariner Books, 2009`. That came from the earlier build
+   and was never checked against the classroom copy. Look at the copyright page and fix `src/content.ts` if needed
+   (the book-cover citation uses the same edition).
+3. **Quote 1 syntax sentence.** "He also contrasts his long opening sentence with short, declarative statements
+   such as 'There is no virtue,' creating a blunt and uncompromising tone." This was not in the original
+   group draft; it came from the later polished version. Keep it only if the group approves it.
+4. **Song paragraph ending.** The last two sentences of the song explanation finish the thought our draft
+   left unfinished ("Carry on" → carrying on with life while carrying memories of the war). Approve or reword it.
+5. **Reflections.** These are the two short versions from the revision instructions. Review them before submitting.
+6. **Access dates.** The interview uses the group's date (4 Dec. 2026); the other web sources use 7 Dec. 2026.
+7. **AI-use disclosure.** The assignment sheet doesn't mention one. Follow the teacher's policy if there is one.
 
-   The YouTube upload itself could not be transcribed, so confirm it is the same segment.
+## Checked during this revision (10 Dec. 2026)
 
-## Checked during development (and how)
+- **Interview video `FaeOVfR2PKk`:** YouTube's own page and oEmbed data both name the uploader **Ryan Magee**,
+  with an upload date of **22 Apr. 2019** and a length of 7:26. The video description links to the PBS NewsHour segment
+  "Looking Back at the Vietnam War with Author, Veteran Tim O'Brien" (28 Apr. 2010).
+- **Explanation claims:** these were checked against PBS's official transcript of that segment. Physical, then emotional,
+  burdens ("the physical stuff we carry" … "the emotional and the spiritual burdens"). Stories invented but
+  "launched out of a world I once knew". Violence can create enemies ("a bullet can also produce an enemy").
+  The YouTube re-upload itself was not transcribed, so we did not confirm that it matches the PBS segment word for word.
+- **Song video `fJ9rUzIMcZQ`:** uploaded by Queen Official, 1 Aug. 2008.
+- **Images:** five are kept. Three are public-domain U.S. Army/DoD National Archives photos, one is the O'Brien portrait
+  (CC BY 4.0, credited), and one is the book cover (Open Library). Each has a caption, a credit, and a Works Cited entry.
+- **External links:** every Works Cited and caption link loaded (HTTP 200) except Open Library, which returned 200 once
+  and then timed out on later checks.
 
-- **Interview video (`FaeOVfR2PKk`).** Uploaded by the channel "Ryan Magee" on 22 Apr. 2019. It is a re-upload of a
-  *PBS NewsHour* interview from 28 Apr. 2010. Your original citation said "PBS NewsHour, director … 2019", which
-  mixes the two. The Works Cited now cites the YouTube upload and notes the original PBS broadcast.
-- **Song video (`fJ9rUzIMcZQ`).** "Queen – Bohemian Rhapsody (Official Video Remastered)", uploaded by Queen Official,
-  1 Aug. 2008.
-- **Timeline facts.** Each one has a working source page: Office of the Historian (State Dept.), VA News,
-  Marine Corps University via govinfo, the NEA Big Read guide, PBS *American Experience*, and the American Presidency Project.
-  The URLs were loaded and read.
-- **Images.** Nine images. Seven are public-domain U.S. Army / DoD / National Archives / LBJ Library photos.
-  The O'Brien photo is CC BY 4.0, with attribution shown. The book cover is used as educational commentary.
-  Each one carries a caption and credit and has a Works Cited entry.
+## Not tested
 
-## Known compromises
-
-- **`map-vietnam.jpg`.** A 1990 U.S. Marine Corps History Division map of the Ho Chi Minh Trail network, not a
-  wartime map. It is captioned that way, and it does not show Hanoi.
-- **`rucksacks.jpg`.** A radioman's PRC-25 pack, not a standard rucksack. Its caption says so.
-- **`mail-call.jpg`.** One soldier reading a letter, not a group mail call. Its caption says so.
-- **`protest.jpg`.** It may show the Lincoln Memorial rally that began the March on the Pentagon, so the caption
-  says "March on the Pentagon protest".
-- **1955 start date.** November 1, 1955 is the *commonly recognized* / official-commemoration date. Historians
-  also use other start dates, and the site words it that way.
-- **The record player and album label.** These are original drawings. The real album cover is not used.
-
-## Not possible to test here
-
-- The site was tested headless in Chromium at 1440×900, 1366×768 (Chromebook), 820×1180 (tablet), 390×844 (phone),
-  and with reduced motion. It was also tested inside an `<iframe>` to simulate a Google Sites embed.
-- It was **not** tested inside a real Google Site, on a school-managed Chromebook, or behind a school web filter.
-  Do the signed-out test in README step 7 on a school device before submitting.
+- The site was tested headless in Chromium 148 only: 1440×900, 1366×768, 1280×720, 1024×600, 820×1180 (touch),
+  390×844 (touch), 150% zoom, reduced motion, JavaScript disabled, and YouTube blocked.
+- It was **not** tested on a real school Chromebook, behind the school web filter, inside a real Google Site,
+  or in Firefox or Safari. Open the published link on a school device, signed out, before submitting.

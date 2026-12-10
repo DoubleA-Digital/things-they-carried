@@ -2,5 +2,7 @@ node_modules
 dist
 test-results
 screenshots
+
 .vercel
-.claude-flow
+.vercel
+tsconfig.tsbuildinfo

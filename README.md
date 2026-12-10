@@ -1,31 +1,19 @@
-# The Things They Carried — Book Club Journal
+# The Things They Carried — Book Club Project
 
-An interactive, animated literary website for the AP English Language and Composition
-Semester 1 Book Club Final Project on Tim O'Brien's *The Things They Carried*.
-It is a static site: no backend, no accounts, no logins.
+AP English Language and Composition, Semester 1 Book Club Final Project on Tim O'Brien's
+*The Things They Carried*. Group: Adi Chadda, Siddarth Karthikeyan, Ajay Jillellamudi, Jacob Lee, Thatcher Cookson.
 
-**Stack:** React 19 + TypeScript + Vite, Tailwind CSS 4 (design tokens), GSAP + ScrollTrigger
-(scroll scenes), Motion (Framer Motion) for UI transitions, Lenis smooth scrolling, Lucide icons,
-self-hosted fonts. Three.js was not used; the desk, journal, record player, and lake are CSS/SVG,
-which keeps it fast on Chromebooks.
+It is a static site. The page is rendered to plain HTML at build time and ships **no JavaScript**,
+so every paragraph, image, link, and citation shows up even on old or locked-down school computers.
+Stack: TypeScript + Vite, plain CSS, self-hosted fonts with system fallbacks.
 
 ---
 
-## 1. Edit names and content first
+## 1. Edit content
 
-Everything the site says lives in `src/data/`:
-
-| File | What's in it |
-|---|---|
-| `site.ts` | **Group member names** (`groupMembers`), hero text, nav labels, overview, backpack objects, finale lines |
-| `analysis.ts` | The two quotations (split into inkable segments), device annotations, analysis paragraphs |
-| `reflections.ts` | The three reflections and the discussion question |
-| `song.ts` | Bohemian Rhapsody section and comparison table |
-| `history.ts` | Timeline, interview explanation, "Why Historical Context Matters" |
-| `citations.ts` + `research.json` | Works Cited entries; image credits and verified source metadata |
-
-Change `groupMembers` in `src/data/site.ts`, e.g. `['Ava Patel', 'Marcus Lee', 'Jordan Kim']`.
-It appears on the hero, inside the journal cover, and in the finale.
+Everything the site says is in **`src/content.ts`**: names, book facts, both quotes and analyses,
+reflections, the discussion question, the song and video explanations, image captions, and the Works Cited.
+`src/render.ts` turns it into HTML; `src/styles/site.css` is the only stylesheet.
 
 ## 2. Run it locally
 
@@ -41,11 +29,11 @@ npm run dev          # http://localhost:5173
 ```bash
 npm run build        # type-checks, then writes dist/
 npm run preview      # serves dist/ at http://localhost:4173
-npm test             # content + citation checks (13 tests)
-npm run qa           # headless browser checks: 5 screen sizes + every button (needs Playwright's Chromium)
+npm test             # content, order, and citation checks
+npm run qa           # headless Chromium: 10 screen/setting combinations, nav links, overflow, images, external links
 ```
 
-`npm run qa` saves screenshots to `screenshots/` when run as `node scripts/qa.mjs --shots`.
+`node scripts/qa.mjs --shots` also saves screenshots to `screenshots/`.
 
 ## 4. Host it (GitHub Pages recommended)
 
@@ -66,8 +54,7 @@ All asset paths are relative (`base: './'`), so the site works from any sub-fold
 2. Right panel → **Insert → Embed → By URL** → paste your GitHub Pages URL →
    choose **Whole page** → **Insert**.
 3. Drag the embed's handles to make it full width and as tall as the page allows.
-4. Above it, add **Insert → Button** labeled "Open the full-screen version" linking to the same URL
-   (the standalone fallback; the animations look best full-screen).
+4. Above it, add **Insert → Button** labeled "Open the full-screen version" linking to the same URL.
 5. Add a small text box with the two YouTube links as a backup in case YouTube embeds are
    blocked on a school network: the song and the O'Brien interview (both links are also in the site).
 
@@ -95,11 +82,9 @@ add the link, and submit. (Nothing here submits anything automatically.)
 
 ## Presenting in class
 
-- **Presentation mode** (top bar) hides decorative extras, enlarges text, and enables
-  **← / →** (or PageUp / PageDown) to jump section by section.
-- **Contents** opens a fold-out table of contents. **Skip Intro** appears for the first few seconds.
-- Music never autoplays; the record only spins while the song plays.
-- Reduced-motion settings on the computer turn off the scroll animations automatically.
+- The top bar jumps to each section in assignment order: Home, Quote 1, Quote 2, Reflections,
+  Discussion Question, Song, Video, Works Cited. It works with the mouse, keyboard (Tab / Enter), and touch.
+- Nothing autoplays. Each video has a visible "Watch on YouTube" link above it in case the school blocks embeds.
 
 ## Before you publish
 

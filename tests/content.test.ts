@@ -1,100 +1,104 @@
-import { existsSync } from 'node:fs'
-import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { passages } from '../src/data/analysis'
-import { buildWorksCited, data, shortCaptions, sortKey } from '../src/data/citations'
-import { citedHistoryIds, timeline, whyHistory } from '../src/data/history'
-import { discussion, reflections } from '../src/data/reflections'
-import { carriedObjects, finaleLines, groupMembers } from '../src/data/site'
-import { song } from '../src/data/song'
+import { book, discussionQuestion, groupMembers, nav, quotes, reflections, song, video, worksCited } from '../src/content.ts'
+import { renderPage, sortKey } from '../src/render.ts'
 
-describe('assignment requirements', () => {
-  it('has two passages, each with a full analysis paragraph', () => {
-    expect(passages).toHaveLength(2)
-    for (const p of passages) {
-      expect(p.analysis.split(' ').length).toBeGreaterThan(120)
-      expect(p.citation).toMatch(/^\(O'Brien \d+–\d+\)$/)
+const html = renderPage()
+const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+
+describe('page structure', () => {
+  it('sections appear in assignment order', () => {
+    const ids = [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1])
+    expect(ids).toEqual(['home', 'quote-1', 'quote-2', 'reflections', 'discussion', 'song', 'video', 'works-cited'])
+  })
+
+  it('uses the exact section headings', () => {
+    for (const h of ['Quote 1', 'Quote 2', 'Our Reflections', 'Discussion Question', 'Song Connection', 'Historical Context Video', 'Works Cited']) {
+      expect(html).toMatch(new RegExp(`<h2[^>]*>${h}</h2>`))
     }
   })
 
-  it('analyzes diction, syntax, repetition/anaphora, and euphemism', () => {
-    const devices = new Set(passages.flatMap((p) => p.devices.map((d) => d.id)))
-    for (const d of ['diction', 'syntax', 'anaphora', 'repetition', 'euphemism'] as const) expect(devices.has(d)).toBe(true)
+  it('nav labels match and every link has a target', () => {
+    expect(nav.map((n) => n.label)).toEqual(['Home', 'Quote 1', 'Quote 2', 'Reflections', 'Discussion Question', 'Song', 'Video', 'Works Cited'])
+    for (const href of [...html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1])) expect(html).toContain(`id="${href}"`)
   })
 
-  it('quotes join into one quotation with matching curly quotes', () => {
-    for (const p of passages) {
-      const text = p.segments.map((s) => s.text).join('')
-      expect(text.startsWith('“')).toBe(true)
-      expect(text.endsWith('”')).toBe(true)
-      expect(text).toContain('. . .')
+  it('ships no scripts and nothing hidden', () => {
+    expect(html).not.toMatch(/<script|data-reveal|opacity:\s*0|hidden/i)
+  })
+
+  it('deleted sections are gone', () => {
+    for (const gone of ['What Was in the Pack', 'What Connects These Passages', 'Field Report', 'Timeline', 'Why Historical Context Matters', 'They kept carrying them', 'backpack']) {
+      expect(text.toLowerCase()).not.toContain(gone.toLowerCase())
     }
-  })
-
-  it('every annotation device lights up at least one word', () => {
-    for (const p of passages) {
-      for (const d of p.devices) expect(p.segments.some((s) => s.devices?.includes(d.id))).toBe(true)
-    }
-  })
-
-  it('has at least two reflections and a question', () => {
-    expect(reflections.length).toBeGreaterThanOrEqual(2)
-    expect(discussion.parts.map((p) => p.text).join('').trim().endsWith('?')).toBe(true)
-  })
-
-  it('song section has three paragraphs and only a short lyric excerpt', () => {
-    expect(song.paragraphs).toHaveLength(3)
-    expect(song.lyric.split(' ').length).toBeLessThanOrEqual(5)
-  })
-
-  it('group member names live in one editable place', () => {
-    expect(groupMembers.length).toBeGreaterThan(0)
-  })
-
-  it('the backpack marks only the journal as symbolic', () => {
-    expect(carriedObjects.filter((o) => o.symbolic).map((o) => o.id)).toEqual(['journal'])
-    expect(finaleLines.at(-1)).toBe('They kept carrying them.')
   })
 })
 
-describe('sources', () => {
-  const cited = buildWorksCited()
-
-  it('works cited is alphabetized and has no duplicates', () => {
-    const keys = cited.map((c) => sortKey(c.mla))
-    expect([...keys].sort((a, b) => a.localeCompare(b))).toEqual(keys)
-    expect(new Set(cited.map((c) => c.mla)).size).toBe(cited.length)
+describe('content', () => {
+  it('opening shows title, author, and all five members', () => {
+    expect(groupMembers).toEqual(['Adi Chadda', 'Siddarth Karthikeyan', 'Ajay Jillellamudi', 'Jacob Lee', 'Thatcher Cookson'])
+    for (const m of groupMembers) expect(text).toContain(m)
+    expect(book.author).toBe('Tim O’Brien')
   })
 
-  it('cites the book, the song, both videos, every image, and every history source used', () => {
-    const all = cited.map((c) => c.mla).join('\n')
-    expect(all).toContain("O'Brien, Tim. *The Things They Carried*")
+  it('each quote is followed by its Analysis paragraph', () => {
+    for (const q of quotes) {
+      const section = html.slice(html.indexOf(`<section id="${q.id}"`), html.indexOf('</section>', html.indexOf(`<section id="${q.id}"`)))
+      expect(section.indexOf('<blockquote>')).toBeLessThan(section.indexOf('>Analysis</h3>'))
+      expect(q.analysis.split(' ').length).toBeGreaterThan(100)
+    }
+    expect(quotes[0].text.startsWith('“A true war story is')).toBe(true)
+    expect(quotes[1].text.startsWith('“In Vietnam too, we had ways of making the dead seem not quite so dead')).toBe(true)
+    expect(quotes[0].citation).toContain('65–66')
+    expect(quotes[1].citation).toContain('225–26')
+  })
+
+  it('keeps the required analysis points', () => {
+    expect(quotes[0].analysis).toContain('“There is no,”')
+    expect(quotes[0].analysis).toMatch(/diction/)
+    expect(quotes[1].analysis).toContain('“a kicked bucket” and “a corpse”')
+    expect(quotes[1].analysis).toContain('“By”')
+  })
+
+  it('two reflections of about three sentences, and the question', () => {
+    expect(reflections).toHaveLength(2)
+    for (const r of reflections) expect(r.split(/(?<=\.)\s/).length).toBe(3)
+    expect(discussionQuestion).toBe('Can there be a right side in war when both sides are responsible for taking human lives?')
+    expect(text).toContain(discussionQuestion)
+  })
+
+  it('song and video have embeds plus visible links', () => {
+    expect(html).toContain(`embed/${song.videoId}`)
+    expect(html).toContain(`embed/${video.videoId}?start=73`)
+    expect(html).toContain(`href="${song.watchUrl}"`)
+    expect(html).toContain(`href="${video.watchUrl}"`)
+    expect(html).not.toMatch(/autoplay=1/)
+    expect(song.paragraphs.join(' ')).toContain('carry on, carry on')
+  })
+})
+
+describe('works cited', () => {
+  it('is alphabetized with no duplicates', () => {
+    const rendered = [...html.matchAll(/<ul class="works-cited">([^]*?)<\/ul>/g)][0][1]
+    const items = [...rendered.matchAll(/<li>([^]*?)<\/li>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''))
+    const keys = items.map(sortKey)
+    expect([...keys].sort((a, b) => a.localeCompare(b))).toEqual(keys)
+    expect(new Set(worksCited).size).toBe(worksCited.length)
+  })
+
+  it('cites the book, song, both videos, and every image shown', () => {
+    const all = worksCited.join('\n')
+    expect(all).toContain('O’Brien, Tim. *The Things They Carried*')
     expect(all).toContain('“Bohemian Rhapsody.”')
     expect(all).toContain('watch?v=fJ9rUzIMcZQ')
     expect(all).toContain('watch?v=FaeOVfR2PKk')
-    for (const img of data.images) expect(all).toContain(img.mla)
-    for (const id of citedHistoryIds) expect(all).toContain(data.history.find((h) => h.id === id)!.mla)
-    expect(all).not.toMatch(/undefined|\[verified/)
+    for (const file of ['Operation_Baker', 'soldier_reads_a_letter', 'prisoners_of_war', 'Tim_obrien_2012', 'OL26343141M']) expect(all).toContain(file)
+    const imgs = [...html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1])
+    expect(imgs).toHaveLength(5)
   })
 
-  it('every timeline and context source id exists', () => {
-    for (const id of [...timeline.flatMap((t) => t.sourceIds), ...whyHistory.sourceIds]) {
-      expect(data.history.some((h) => h.id === id), id).toBe(true)
-    }
-  })
-
-  it('every image used on the page exists in the manifest and on disk', () => {
-    const used = new Set([...passages.map((p) => p.photoId), ...Object.keys(shortCaptions), 'map-vietnam', 'book-cover'])
-    for (const id of used) {
-      const img = data.images.find((i) => i.id === id)
-      expect(img, id).toBeDefined()
-      expect(existsSync(join('public', img!.file)), img!.file).toBe(true)
-      expect(img!.alt.length).toBeGreaterThan(10)
-    }
-  })
-
-  it('sortKey ignores leading quotation marks and articles', () => {
-    expect(sortKey('“The War”')).toBe('war')
-    expect(sortKey('A Night')).toBe('night')
+  it('every image has dimensions and alt text; below-fold images are lazy', () => {
+    const imgs = [...html.matchAll(/<img [^>]+>/g)].map((m) => m[0])
+    for (const img of imgs) expect(img).toMatch(/width="\d+" height="\d+" alt="[^"]+"/)
+    expect(imgs.filter((i) => i.includes('loading="lazy"'))).toHaveLength(imgs.length - 1)
   })
 })

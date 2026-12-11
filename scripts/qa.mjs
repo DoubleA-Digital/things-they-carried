@@ -31,7 +31,7 @@ for (let i = 0; ; i++) {
 
 const ORDER = ['home', 'quote-1', 'quote-2', 'reflections', 'discussion', 'song', 'video', 'works-cited']
 const HEADINGS = ['Quote 1', 'Quote 2', 'Our Reflections', 'Discussion Question', 'Song Connection', 'Historical Context Video', 'Works Cited']
-const REMOVED = ['What Was in the Pack', 'What Connects These Passages', 'Field Report', 'Timeline', 'Why Historical Context Matters', 'They kept carrying them', 'backpack']
+const REMOVED = [ 'Uploaded to YouTube', 'interpretation. Queen', 'use this link','What Was in the Pack', 'What Connects These Passages', 'Field Report', 'Timeline', 'Why Historical Context Matters', 'They kept carrying them', 'backpack']
 
 const runs = [
   { name: 'desktop-1440', width: 1440, height: 900 },
@@ -94,6 +94,18 @@ for (const r of runs) {
   })
 
   await page.goto(URL, { waitUntil: 'load' })
+  await page.waitForTimeout(3600) // opening scene (about 2.6 s)
+  const book = await page.evaluate(() => {
+    const cover = document.querySelector('.journal--opening .journal__cover')
+    const m = new DOMMatrix(getComputedStyle(cover).transform)
+    const timeBased = document.getAnimations().filter((a) => a.timeline === document.timeline)
+    const running = timeBased.filter((a) => a.playState === 'running' && a.effect?.getTiming().iterations !== Infinity).length
+    return { open: m.m11 < -0.9, running, total: timeBased.length }
+  })
+  if (!book.open) fail(r.name, 'journal did not end open')
+  if (book.running) fail(r.name, `${book.running} one-time animation(s) still running after 3 s`)
+  if (r.reduced && book.total) fail(r.name, `${book.total} animation(s) active with reduced motion`)
+  if (shots) await page.screenshot({ path: `screenshots/${r.name}-00-opening.png` })
 
   // Lazy images below the fold: scroll through once so they load, then check them.
   const height = await page.evaluate(() => document.documentElement.scrollHeight)
@@ -103,6 +115,31 @@ for (const r of runs) {
   }
   await page.waitForLoadState('load')
   await page.waitForTimeout(400)
+
+  // Scroll every text block to the middle of the screen and confirm it is fully visible there
+  // (scroll-linked fades must be finished by then; with no animation support they never hide anything).
+  const count = await page.evaluate(() => {
+    const els = [...document.querySelectorAll('main p, main blockquote, main li, main h1, main h2, main h3, main img, main iframe')].filter((el) => !el.closest('[aria-hidden="true"]'))
+    els.forEach((el, i) => el.setAttribute('data-qa', String(i)))
+    return els.length
+  })
+  const notVisible = []
+  for (let i = 0; i < count; i++) {
+    await page.evaluate((i) => document.querySelector(`[data-qa="${i}"]`).scrollIntoView({ block: 'center', behavior: 'instant' }), i)
+    await page.waitForTimeout(30)
+    const res = await page.evaluate((i) => {
+      const el = document.querySelector(`[data-qa="${i}"]`)
+      let node = el
+      let opacity = 1
+      while (node && node !== document.body) {
+        opacity *= Number(getComputedStyle(node).opacity)
+        node = node.parentElement
+      }
+      return { opacity, label: `${el.tagName.toLowerCase()}: ${(el.textContent || el.getAttribute('src') || '').trim().slice(0, 40)}` }
+    }, i)
+    if (res.opacity < 0.98) notVisible.push(`${res.label} (${res.opacity.toFixed(2)})`)
+  }
+  if (notVisible.length) fail(r.name, `not fully visible when scrolled to: ${notVisible.slice(0, 5).join(' | ')}`)
 
   const report = await page.evaluate(
     ({ ORDER, HEADINGS, REMOVED }) => {
@@ -116,7 +153,7 @@ for (const r of runs) {
       const hidden = [...document.querySelectorAll('main p, main blockquote, main li, main h1, main h2, main h3, nav a')].filter((el) => {
         const cs = getComputedStyle(el)
         const rect = el.getBoundingClientRect()
-        return cs.visibility !== 'visible' || Number(cs.opacity) < 1 || cs.display === 'none' || rect.width === 0 || rect.height === 0
+        return cs.visibility !== 'visible' || cs.display === 'none' || rect.width === 0 || rect.height === 0
       })
       const overflowX = doc.scrollWidth - doc.clientWidth
       const wide = [...document.querySelectorAll('body *')]

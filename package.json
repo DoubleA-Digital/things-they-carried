@@ -13,6 +13,7 @@
     "qa": "node scripts/qa.mjs"
   },
   "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
     "@fontsource/libre-baskerville": "^5.3.1",
     "@fontsource/playfair-display": "^5.3.1",
     "@fontsource/special-elite": "^5.3.1"

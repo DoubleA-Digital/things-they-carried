@@ -26,15 +26,15 @@ w(`**Image:** public/${c.cover.file} (${c.cover.credit})`)
 
 for (const [i, q] of c.quotes.entries()) {
   w('---', `## ${i + 2}. ${q.heading}`, `_${q.subtitle}_`, `> ${strip(q.text)} ${q.citation}`, q.chapter, '**Analysis**', q.analysis)
-  w(`**Image:** public/${q.photo.file}: ${q.photo.caption} (${q.photo.credit})`)
+  w(`**Image:** public/${q.photo.file} (${q.photo.credit})`)
 }
 
 w('---', '## 4. Our Reflections', ...c.reflections.flatMap((r, i) => [`**Reflection ${i + 1}**`, r]))
-w(`**Image:** public/${c.reflectionsPhoto.file}: ${c.reflectionsPhoto.caption} (${c.reflectionsPhoto.credit})`)
+w(`**Image:** public/${c.reflectionsPhoto.file} (${c.reflectionsPhoto.credit})`)
 w('---', '## 5. Discussion Question', `**${c.discussionQuestion}**`)
-w('---', '## 6. Song Connection', `“${c.song.title}” by ${c.song.artist}`, `Embed: ${c.song.watchUrl}`, `_${c.song.note}_`, '**Explanation**', ...c.song.paragraphs)
-w('---', '## 7. Historical Context Video', `“${c.video.title}”`, c.video.source, `Embed: ${c.video.watchUrl}`, '**Explanation**', ...c.video.paragraphs)
-w(`**Image:** public/${c.video.photo.file}: ${c.video.photo.caption} (${c.video.photo.credit})`)
+w('---', '## 6. Song Connection', `“${c.song.title}” by ${c.song.artist}`, `Embed: ${c.song.watchUrl}`, '**Our Interpretation**', ...c.song.paragraphs)
+w('---', '## 7. Historical Context Video', `“${c.video.title}”`, `Embed: ${c.video.watchUrl}`, '**Explanation**', ...c.video.paragraphs)
+w(`**Image:** public/${c.video.photo.file} (${c.video.photo.credit})`)
 w('---', '## 8. Works Cited', '_Hanging indent, double-spaced, alphabetized._', ...[...c.worksCited].sort((a, b) => sortKey(a).localeCompare(sortKey(b))))
 
 writeFileSync('docs/google-sites-content.md', out.join('\n'))

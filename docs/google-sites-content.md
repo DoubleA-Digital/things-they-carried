@@ -25,7 +25,7 @@ From “How to Tell a True War Story”
 **Analysis**
 In this quote, Tim O’Brien explains that war doesn’t always teach people valuable lessons or make them better people. Instead, war exposes people to unnecessary violence and to situations where normal ideas of right and wrong become blurry and hard to follow. O’Brien uses very strong diction in this passage, choosing words like “obscenity” and “evil” to emphasize the disturbing reality of what war brings. He repeats the phrase “There is no,” which reinforces the idea that war doesn’t always have a positive outcome. He also contrasts his long opening sentence with short, declarative statements such as “There is no virtue,” creating a blunt and uncompromising tone. By saying that “a true war story is never moral,” O’Brien questions the common belief that every difficult experience teaches a valuable lesson. This shows how war can easily change a person’s perspective and bring out the darker side of human nature.
 
-**Image:** public/images/patrol.jpg: Soldiers on patrol cross a rice paddy in Quang Ngai Province, South Vietnam, June 10, 1967. (SSG Howard C. Breedlove, U.S. Army / National Archives)
+**Image:** public/images/patrol.jpg (SSG Howard C. Breedlove, U.S. Army / National Archives)
 
 ---
 ## 3. Quote 2
@@ -35,7 +35,7 @@ From “The Lives of the Dead”
 **Analysis**
 In this section, O’Brien discusses the difficulty of facing death for soldiers who are often forced to witness it repeatedly. As a soldier who experienced this firsthand, O’Brien shares that soldiers intentionally changed their word choice, or diction, to make death seem less serious. Diction cannot change reality, but it can greatly affect and reveal people’s perspectives on life and events. Soldiers attempted to minimize the actual severity of death in order to lighten the burden for themselves and others. Specifically, O’Brien contrasts the phrases “a kicked bucket” and “a corpse” to show that soldiers attempted to process human mortality as a mundane, trivial event. He also repeats the word “By” to reveal the multitude of ways that soldiers soften death and the lengths to which they go to escape reality. Through multiple literary devices, O’Brien gives insight into what it feels like to see death and how soldiers cope with it, revealing that this attempt to process war can dehumanize friends and foes alike.
 
-**Image:** public/images/mail-call.jpg: A squad leader of the 199th Light Infantry Brigade reads a letter near Saigon, August 2, 1968. (Spec. 4 Burt W. Peterson, U.S. Army / National Archives)
+**Image:** public/images/mail-call.jpg (Spec. 4 Burt W. Peterson, U.S. Army / National Archives)
 
 ---
 ## 4. Our Reflections
@@ -44,7 +44,7 @@ O’Brien challenges the idea that every difficult experience teaches a valuable
 **Reflection 2**
 Returning home does not mean the war is over for the soldiers. Norman Bowker’s repeated trips around the lake show how his memories of Kiowa’s death continue to affect his everyday life. O’Brien reveals that the emotional weight of war can remain even after the fighting ends.
 
-**Image:** public/images/homecoming.jpg: Families at Travis Air Force Base, California, wait to welcome home released prisoners of war, 1973. (U.S. Department of Defense / National Archives)
+**Image:** public/images/homecoming.jpg (U.S. Department of Defense / National Archives)
 
 ---
 ## 5. Discussion Question
@@ -54,8 +54,7 @@ Returning home does not mean the war is over for the soldiers. Norman Bowker’s
 ## 6. Song Connection
 “Bohemian Rhapsody” by Queen
 Embed: https://www.youtube.com/watch?v=fJ9rUzIMcZQ
-_This is our group’s interpretation. Queen did not write the song about the Vietnam War._
-**Explanation**
+**Our Interpretation**
 The song “Bohemian Rhapsody” by Queen has several thematic and stylistic connections to O’Brien’s book, The Things They Carried. One of the main themes in both is death and the trauma and regret that come from killing someone or witnessing death. This theme is spread throughout the book and appears in the lives of several characters, including Norman Bowker, who drives in circles while reflecting on his friend’s death; Tim O’Brien, who blurs the line of whether he killed someone or not and must deal with the truth around his family; and Lieutenant Jimmy Cross, who blames himself for the deaths of the men he leads. In both the book and the song, characters who deal with death become permanently traumatized and have difficulty facing the rest of their lives.
 This mental toll is also conveyed in the style of both works. “Bohemian Rhapsody” continually changes tempos and keys, feeling in some ways distraught and rushed. The Things They Carried is very similar, as its sentence, paragraph, and chapter lengths vary along with other forms of syntax. Both works use this style to show the conflict and chaos that come from violence and trauma.
 Lastly, both works explain the importance and difficulty of moving on from difficult experiences. In the song, the speaker tells his mother to “carry on, carry on,” a phrase that echoes the title of the book. In the same way, O’Brien shows other characters, including himself, carrying on with life while still carrying the memories of the war.
@@ -63,13 +62,12 @@ Lastly, both works explain the importance and difficulty of moving on from diffi
 ---
 ## 7. Historical Context Video
 “Tim O’Brien Interview The Things They Carried Vietnam”
-Uploaded to YouTube by Ryan Magee; originally a 2010 PBS NewsHour interview.
 Embed: https://www.youtube.com/watch?v=FaeOVfR2PKk&t=73s
 **Explanation**
 The video connects to The Things They Carried because Tim O’Brien describes his experiences in the Vietnam War and how they influenced the book he later wrote. He explains the physical and emotional burdens that the soldiers carried. He mentions that even though the stories in the book are fictional, they are based on the real world as he saw it as a soldier. This connects directly to the book because the soldiers carry different items or burdens based on what has the most meaning to them. They carry physical things like photos and supplies, as well as emotional things like fear, guilt, and memories of the war.
 O’Brien also explains that war is a very complicated topic and that violence can create more enemies rather than solve problems. This relates to the book because it shows the lasting effects of war on the soldiers and the people around them. All in all, the video helps readers understand that the book is not just about the physical fighting in Vietnam but also about the emotional and psychological battles the soldiers face during and even after the war.
 
-**Image:** public/images/tim-obrien.jpg: Tim O’Brien at the Texas Book Festival, 2012. (Photo: Larry D. Moore, CC BY 4.0, via Wikimedia Commons)
+**Image:** public/images/tim-obrien.jpg (Photo: Larry D. Moore, CC BY 4.0, via Wikimedia Commons)
 
 ---
 ## 8. Works Cited

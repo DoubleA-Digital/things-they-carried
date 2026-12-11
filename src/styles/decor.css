@@ -1,0 +1,833 @@
+/*
+ * Decorative scenes: desk, field journal, record player, lake, film strip,
+ * polaroids, highlighter, progress bar.
+ *
+ * Rules that keep this safe on school computers:
+ *  - Every element's normal (un-animated) style is its finished look.
+ *    Animations only play *toward* that state, so if a browser can't run
+ *    them, or reduced motion is on, the page simply shows the final scene.
+ *  - Only transform/opacity are animated. No blur, no WebGL, no scripts.
+ *  - Scroll-linked effects use CSS scroll timelines inside @supports, so
+ *    older browsers skip them and show everything immediately.
+ */
+
+:root {
+  --woodgrain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .03  0 0 0 1.1 -.25'/></filter><rect width='100%25' height='100%25' filter='url(%23w)'/></svg>");
+  --pw: 150px;
+  --ph: 208px;
+}
+@media (min-width: 560px) {
+  :root {
+    --pw: 185px;
+    --ph: 256px;
+  }
+}
+@media (min-width: 1100px) {
+  :root {
+    --pw: 205px;
+    --ph: 284px;
+  }
+}
+
+/* ---------- the desk (home) ---------- */
+.home {
+  scroll-margin-top: 0;
+}
+.desk {
+  position: relative;
+  overflow: hidden;
+  padding: 2.25rem 1.1rem 2.75rem;
+  background-color: #3a2818;
+  background-image: radial-gradient(ellipse at 50% 40%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.45) 100%), var(--woodgrain);
+  border-bottom: 6px solid #22170d;
+}
+.desk__lamp {
+  position: absolute;
+  top: -45%;
+  left: 20%;
+  width: 90%;
+  height: 160%;
+  background: radial-gradient(closest-side, rgba(255, 210, 140, 0.28) 0%, rgba(255, 210, 140, 0.1) 50%, rgba(255, 210, 140, 0) 100%);
+  pointer-events: none;
+}
+.desk__inner {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-gap: 2.25rem;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .desk__inner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-gap: 2.5rem;
+  }
+  .desk {
+    padding: 3rem 2rem 3.25rem;
+  }
+}
+.desk__stage {
+  position: relative;
+  min-height: calc(var(--ph) + 4rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.desk__credit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.5rem;
+  margin: 0;
+  text-align: center;
+  font-family: var(--f-type);
+  font-size: 0.72rem;
+  color: rgba(232, 221, 197, 0.8);
+}
+.desk__credit a {
+  color: inherit;
+}
+
+/* Fact panel sits inside the narrower desk card: one column. */
+.home__card .facts {
+  grid-template-columns: 1fr;
+  grid-gap: 0.2rem;
+}
+
+/* ---------- field journal ---------- */
+.journal {
+  position: relative;
+  z-index: 1;
+  width: var(--pw);
+  height: var(--ph);
+  -webkit-perspective: 1600px;
+  perspective: 1600px;
+}
+/* Open spread = cover (left) + page block (right); shift so the spread is centred. */
+.journal--opening {
+  margin-left: var(--pw);
+}
+.journal__block {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #f3ead4;
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35), 0 22px 40px -16px rgba(0, 0, 0, 0.75);
+}
+.journal__edges {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  right: -5px;
+  width: 6px;
+  border-radius: 0 3px 3px 0;
+  background: repeating-linear-gradient(90deg, #efe6cf 0, #efe6cf 1px, #c9bc9c 1px, #c9bc9c 2px);
+}
+.journal__page {
+  position: absolute;
+  top: 7%;
+  left: 9%;
+  right: 9%;
+  bottom: 7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.journal__coverimg {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  -webkit-transform: rotate(1.5deg);
+  transform: rotate(1.5deg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.journal__lines {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(49, 78, 112, 0.18) 1px, transparent 1px) 0 0 / 100% 14px;
+}
+.journal__cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-transform-origin: left center;
+  transform-origin: left center;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  /* Finished look of the opening journal: cover folded open to the left. */
+  -webkit-transform: rotateY(-178deg);
+  transform: rotateY(-178deg);
+}
+.journal--closing .journal__cover {
+  -webkit-transform: rotateY(0deg);
+  transform: rotateY(0deg);
+}
+.journal__face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.journal__face--front {
+  border-radius: 3px 8px 8px 3px;
+  background-color: #4d5537;
+  background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0, rgba(255, 255, 255, 0.035) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.06) 0, rgba(0, 0, 0, 0.06) 1px, transparent 1px, transparent 4px), var(--noise);
+  box-shadow: inset 6px 0 10px -4px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(0, 0, 0, 0.3), 0 2px 3px rgba(0, 0, 0, 0.35), 0 22px 40px -16px rgba(0, 0, 0, 0.75);
+}
+.journal__face--back {
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+  border-radius: 8px 3px 3px 8px;
+  background-color: #ece1c6;
+  background-image: var(--noise);
+  box-shadow: inset -8px 0 12px -6px rgba(0, 0, 0, 0.35), 0 2px 3px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.journal__strap {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  right: 13%;
+  width: 9%;
+  background: linear-gradient(90deg, #4a3019, #6b4a2b 45%, #4a3019);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+}
+.journal__stitch {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  right: 6px;
+  bottom: 6px;
+  border: 2px dashed rgba(232, 221, 197, 0.3);
+  border-radius: 3px 6px 6px 3px;
+}
+.journal__label {
+  position: absolute;
+  left: 13%;
+  right: 28%;
+  top: 22%;
+  padding: 0.7em 0.4em;
+  background: #e8ddc5;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+.journal__title {
+  display: block;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: calc(var(--pw) * 0.082);
+  line-height: 1.15;
+  color: #2f3424;
+}
+.journal__author {
+  display: block;
+  margin-top: 0.45em;
+  font-family: var(--f-type);
+  font-size: calc(var(--pw) * 0.058);
+  color: var(--burg);
+}
+.journal__names {
+  display: block;
+  font-family: var(--f-hand);
+  font-weight: 600;
+  font-size: calc(var(--pw) * 0.1);
+  line-height: 1.4;
+  text-align: center;
+  color: #2c4466;
+  -webkit-transform: rotate(-4deg);
+  transform: rotate(-4deg);
+}
+
+/* ---------- desk props (decorative, wide screens only) ---------- */
+.props {
+  display: none;
+}
+@media (min-width: 900px) {
+  .props {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+}
+.prop {
+  position: absolute;
+  display: block;
+}
+.prop--polaroid {
+  left: -4%;
+  top: -2%;
+  width: 128px;
+  padding: 7px 7px 26px;
+  background: #f7f3ea;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+  -webkit-transform: rotate(-11deg);
+  transform: rotate(-11deg);
+}
+.prop--polaroid img {
+  width: 100%;
+  -webkit-filter: sepia(0.35);
+  filter: sepia(0.35);
+}
+.prop--letter {
+  right: -3%;
+  bottom: 4%;
+  width: 120px;
+  height: 86px;
+  background-color: #efe7d2;
+  background-image: linear-gradient(rgba(49, 78, 112, 0.22) 1px, transparent 1px), linear-gradient(90deg, transparent 49.5%, rgba(0, 0, 0, 0.08) 50%, transparent 50.5%);
+  background-size: 100% 9px, 100% 100%;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+  -webkit-transform: rotate(9deg);
+  transform: rotate(9deg);
+}
+.prop--tags {
+  right: 2%;
+  top: 0;
+  width: 70px;
+  height: 80px;
+  -webkit-transform: rotate(14deg);
+  transform: rotate(14deg);
+}
+.tag {
+  position: absolute;
+  left: 4px;
+  top: 18px;
+  width: 38px;
+  height: 56px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #d9dcdc, #8e9393 55%, #c4c8c8);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+.tag--2 {
+  left: 18px;
+  top: 24px;
+  -webkit-transform: rotate(12deg);
+  transform: rotate(12deg);
+}
+.chain {
+  position: absolute;
+  left: 10px;
+  top: -8px;
+  width: 50px;
+  height: 34px;
+  border: 2px dotted #a8acac;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0;
+}
+.prop--pencil {
+  left: 2%;
+  bottom: 6%;
+  width: 150px;
+  height: 10px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #e9c8a0 0, #e9c8a0 7%, #3a3a3a 7%, #3a3a3a 9%, #d9a640 9%, #e7b84d 50%, #c99634 92%, #9a9a9a 92%, #9a9a9a 96%, #d97b6c 96%);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.5);
+  -webkit-transform: rotate(-24deg);
+  transform: rotate(-24deg);
+}
+
+/* ---------- polaroid photos, taped quotes ---------- */
+.photo {
+  position: relative;
+}
+.photo::before,
+.quote::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 92px;
+  height: 22px;
+  margin-left: -46px;
+  background: rgba(232, 221, 197, 0.78);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  -webkit-transform: rotate(-3deg);
+  transform: rotate(-3deg);
+}
+.quote {
+  position: relative;
+}
+.quote::before {
+  left: 2.5rem;
+  margin-left: 0;
+}
+.photo--side {
+  -webkit-transform: rotate(1.4deg);
+  transform: rotate(1.4deg);
+}
+.photo--wide {
+  -webkit-transform: rotate(-1deg);
+  transform: rotate(-1deg);
+}
+
+/* ---------- reflections: the lake ---------- */
+.reflections__art {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-gap: 2rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+@media (min-width: 860px) {
+  .reflections__art {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+.lake {
+  position: relative;
+  width: 300px;
+  height: 190px;
+  margin: 0 auto;
+}
+.lake__shore {
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 300px;
+  height: 150px;
+  border-radius: 50%;
+  background: #b9a884;
+  box-shadow: 0 0 0 10px #66703f, 0 6px 14px 8px rgba(40, 28, 16, 0.25);
+}
+.lake__water {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 45% 40%, #7898a6 0%, #4f6f7e 55%, #3a5664 100%);
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+.ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 56px;
+  margin: -28px 0 0 -60px;
+  border-radius: 50%;
+  border: 2px solid rgba(232, 240, 240, 0.35);
+}
+.ripple--2 {
+  -webkit-transform: scale(0.6);
+  transform: scale(0.6);
+}
+.ripple--3 {
+  -webkit-transform: scale(1.5);
+  transform: scale(1.5);
+  opacity: 0.5;
+}
+.car {
+  position: absolute;
+  left: 142px;
+  top: 4px;
+  width: 18px;
+  height: 10px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #5a1f17, var(--burg) 30%, #a2584a 60%, var(--burg));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.tree {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #59683a, #2f3a20 70%);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.3);
+}
+.tree--1 {
+  left: 6px;
+  top: 0;
+}
+.tree--2 {
+  left: 30px;
+  top: 6px;
+  width: 20px;
+  height: 20px;
+}
+.tree--3 {
+  right: 4px;
+  bottom: 2px;
+}
+.tree--4 {
+  right: 34px;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- song: record player ---------- */
+.song-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+.turntable {
+  position: relative;
+  flex: 0 0 auto;
+  width: 210px;
+  height: 156px;
+  margin: 0 1.75rem 1rem 0;
+  border-radius: 8px;
+  background-color: #5a3b22;
+  background-image: var(--woodgrain);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.25), 0 3px 4px rgba(0, 0, 0, 0.3), 0 14px 22px -10px rgba(0, 0, 0, 0.55);
+}
+.turntable__platter {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: #1a1a18;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+.turntable__platter::after {
+  /* Fixed light reflection; it stays still while the record turns. */
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0.13) 50%, rgba(255, 255, 255, 0) 62%);
+}
+.vinyl {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #141413 0, #141413 2px, #242422 2px, #242422 3px);
+}
+.vinyl__label {
+  position: absolute;
+  top: 32%;
+  left: 32%;
+  width: 36%;
+  height: 36%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #111 0, #111 9%, transparent 10%), linear-gradient(var(--burg) 0, var(--burg) 50%, #b69a65 50%, #b69a65 100%);
+}
+.tonearm {
+  position: absolute;
+  right: 26px;
+  top: 14px;
+  width: 7px;
+  height: 104px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #8d9090, #e1e3e3 50%, #8d9090);
+  -webkit-transform-origin: 50% 6px;
+  transform-origin: 50% 6px;
+  -webkit-transform: rotate(26deg);
+  transform: rotate(26deg);
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.4);
+}
+.tonearm::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #e1e3e3, #6b6e6e);
+}
+.tonearm__head {
+  position: absolute;
+  left: -3px;
+  bottom: -8px;
+  width: 13px;
+  height: 16px;
+  border-radius: 2px;
+  background: #2b2b29;
+}
+.turntable__knob {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #d6d8d8, #555 80%);
+}
+
+/* ---------- video: film strip frame ---------- */
+.film {
+  position: relative;
+  max-width: 780px;
+  margin-bottom: 1.5rem;
+  padding: 24px 10px;
+  background: #15150f;
+  border-radius: 3px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3), 0 16px 30px -14px rgba(0, 0, 0, 0.6);
+}
+.film::before,
+.film::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 10px;
+  background: repeating-linear-gradient(90deg, transparent 0, transparent 9px, rgba(232, 221, 197, 0.85) 9px, rgba(232, 221, 197, 0.85) 21px, transparent 21px, transparent 30px);
+}
+.film::before {
+  top: 7px;
+}
+.film::after {
+  bottom: 7px;
+}
+.film .video-frame {
+  max-width: none;
+  border: 0;
+  box-shadow: none;
+}
+
+/* ---------- discussion: ink underline ---------- */
+.question {
+  position: relative;
+}
+.question::after {
+  content: '';
+  position: absolute;
+  left: 1.75rem;
+  bottom: 1.1rem;
+  width: 45%;
+  height: 3px;
+  background: var(--gold);
+  -webkit-transform-origin: 0 50%;
+  transform-origin: 0 50%;
+}
+
+/* ---------- reading progress bar ---------- */
+.progress {
+  display: none;
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 3px;
+  background: var(--burg);
+  -webkit-transform-origin: 0 50%;
+  transform-origin: 0 50%;
+}
+
+/* ---------- closing journal (footer) ---------- */
+.footer__book {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0 1.75rem;
+  --pw: 118px;
+  --ph: 164px;
+}
+
+/* ================= motion (enhancement only) ================= */
+@media (prefers-reduced-motion: no-preference) {
+  /* Opening scene: lamp warms up, card settles, props slide in, journal opens. */
+  .desk__lamp {
+    -webkit-animation: tt-lamp 2.4s ease-out both;
+    animation: tt-lamp 2.4s ease-out both;
+  }
+  .home__card {
+    -webkit-animation: tt-settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+    animation: tt-settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+  .journal--opening {
+    -webkit-animation: tt-shift 1.7s cubic-bezier(0.65, 0, 0.3, 1) 0.9s both;
+    animation: tt-shift 1.7s cubic-bezier(0.65, 0, 0.3, 1) 0.9s both;
+  }
+  .journal--opening .journal__cover {
+    -webkit-animation: tt-open 1.7s cubic-bezier(0.65, 0, 0.3, 1) 0.9s both;
+    animation: tt-open 1.7s cubic-bezier(0.65, 0, 0.3, 1) 0.9s both;
+  }
+  .prop {
+    -webkit-animation: tt-slide 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: tt-slide 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .prop--polaroid {
+    -webkit-animation-delay: 0.5s;
+    animation-delay: 0.5s;
+  }
+  .prop--tags {
+    -webkit-animation-delay: 0.7s;
+    animation-delay: 0.7s;
+  }
+  .prop--pencil {
+    -webkit-animation-delay: 0.85s;
+    animation-delay: 0.85s;
+  }
+  .prop--letter {
+    -webkit-animation-delay: 1s;
+    animation-delay: 1s;
+  }
+
+  /* Record turns; lake ripples. */
+  .vinyl {
+    -webkit-animation: tt-spin 1.8s linear infinite;
+    animation: tt-spin 1.8s linear infinite;
+  }
+  .ripple {
+    -webkit-animation: tt-ripple 4.5s ease-out infinite;
+    animation: tt-ripple 4.5s ease-out infinite;
+  }
+  .ripple--2 {
+    -webkit-animation-delay: 1.5s;
+    animation-delay: 1.5s;
+  }
+  .ripple--3 {
+    -webkit-animation-delay: 3s;
+    animation-delay: 3s;
+  }
+  .photo,
+  .home__card {
+    transition: transform 0.3s ease;
+  }
+  .photo:hover {
+    -webkit-transform: rotate(0deg) scale(1.02);
+    transform: rotate(0deg) scale(1.02);
+  }
+}
+
+/* Car circling the lake (browsers with motion paths only; others show it parked). */
+@supports (offset-path: path('M 0 0 L 1 1')) {
+  @media (prefers-reduced-motion: no-preference) {
+    .car {
+      left: 0;
+      top: 0;
+      offset-path: path('M 9 75 A 141 66 0 1 1 291 75 A 141 66 0 1 1 9 75');
+      offset-rotate: auto;
+      animation: tt-drive 10s linear infinite;
+    }
+  }
+}
+
+/* Scroll-linked effects (newer browsers only; everything is already visible without them). */
+@supports (animation-timeline: view()) {
+  .progress {
+    display: block;
+    animation: tt-grow linear both;
+    animation-timeline: scroll(root);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: tt-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    mark {
+      background-color: transparent;
+      background-image: linear-gradient(var(--hl), var(--hl));
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      animation: tt-sweep linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 45%;
+    }
+    .question::after {
+      animation: tt-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 45%;
+    }
+    .journal--closing {
+      view-timeline-name: --tt-close;
+      animation: tt-unshift linear both;
+      animation-timeline: --tt-close;
+      animation-range: entry 0% entry 100%;
+    }
+    .journal--closing .journal__cover {
+      animation: tt-close linear both;
+      animation-timeline: --tt-close;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@-webkit-keyframes tt-lamp {
+  from { opacity: 0; }
+}
+@keyframes tt-lamp {
+  from { opacity: 0; }
+  30% { opacity: 0.6; }
+  38% { opacity: 0.2; }
+  50% { opacity: 0.9; }
+}
+@-webkit-keyframes tt-settle {
+  from { -webkit-transform: translateY(-18px) rotate(-3deg); }
+}
+@keyframes tt-settle {
+  from { transform: translateY(-18px) rotate(-3deg); }
+}
+@-webkit-keyframes tt-open {
+  from { -webkit-transform: rotateY(0deg); }
+}
+@keyframes tt-open {
+  from { transform: rotateY(0deg); }
+}
+@-webkit-keyframes tt-shift {
+  from { -webkit-transform: translateX(-50%); }
+}
+@keyframes tt-shift {
+  from { transform: translateX(-50%); }
+}
+@-webkit-keyframes tt-slide {
+  from { opacity: 0; -webkit-transform: translate(-60px, -40px) rotate(-30deg); }
+}
+@keyframes tt-slide {
+  from { opacity: 0; transform: translate(-60px, -40px) rotate(-30deg); }
+}
+@-webkit-keyframes tt-spin {
+  to { -webkit-transform: rotate(360deg); }
+}
+@keyframes tt-spin {
+  to { transform: rotate(360deg); }
+}
+@-webkit-keyframes tt-ripple {
+  from { opacity: 0.9; -webkit-transform: scale(0.2); }
+  to { opacity: 0; -webkit-transform: scale(1.9); }
+}
+@keyframes tt-ripple {
+  from { opacity: 0.9; transform: scale(0.2); }
+  to { opacity: 0; transform: scale(1.9); }
+}
+@keyframes tt-drive {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+@keyframes tt-rise {
+  from { opacity: 0; translate: 0 32px; }
+}
+@keyframes tt-sweep {
+  from { background-size: 0% 100%; }
+}
+@keyframes tt-grow {
+  from { transform: scaleX(0); }
+}
+@keyframes tt-close {
+  from { transform: rotateY(-178deg); }
+}
+@keyframes tt-unshift {
+  from { transform: translateX(50%); }
+}

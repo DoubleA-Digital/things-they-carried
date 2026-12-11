@@ -8,6 +8,8 @@
 @import '@fontsource/libre-baskerville/400-italic.css';
 @import '@fontsource/libre-baskerville/700.css';
 @import '@fontsource/special-elite/400.css';
+@import '@fontsource/caveat/600.css';
+@import './decor.css';
 
 :root {
   --olive: #454b35;
@@ -24,6 +26,7 @@
   --f-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --f-body: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
   --f-type: 'Special Elite', 'Courier New', Courier, monospace;
+  --f-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
 
   --nav-h: 3.2rem;
   /* Paper grain: tiny SVG noise tile, no image request. */
@@ -232,20 +235,18 @@ cite {
 }
 
 /* ---------- home ---------- */
-.home {
-  padding-top: 2.5rem;
-  padding-bottom: 2.5rem;
-}
-.home__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: 2rem;
-  align-items: start;
+.home__card {
+  position: relative;
+  padding: 1.5rem 1.4rem 1.25rem;
+  background-color: var(--ivory);
+  background-image: var(--noise);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 40px -18px rgba(0, 0, 0, 0.7);
 }
 @media (min-width: 760px) {
-  .home__grid {
-    grid-template-columns: 1fr 260px;
-    grid-gap: 3rem;
+  .home__card {
+    padding: 2rem 2rem 1.5rem;
+    -webkit-transform: rotate(-0.6deg);
+    transform: rotate(-0.6deg);
   }
 }
 .kicker {
@@ -332,10 +333,6 @@ cite {
   display: inline;
   margin: 0;
 }
-.home__start {
-  margin: 0;
-  font-family: var(--f-type);
-}
 
 /* ---------- photos ---------- */
 .photo {
@@ -349,25 +346,16 @@ cite {
   -webkit-filter: sepia(0.15);
   filter: sepia(0.15);
 }
-.photo figcaption {
-  padding-top: 0.5rem;
-  font-size: 0.82rem;
-  line-height: 1.5;
-  color: #4a4234;
-}
 .photo .credit {
   display: block;
+  padding-top: 0.45rem;
+  line-height: 1.4;
   font-family: var(--f-type);
   font-size: 0.75rem;
   color: #5f5444;
 }
-.photo--cover {
-  max-width: 260px;
-  margin: 0 auto;
-}
 .photo--wide {
   max-width: 520px;
-  margin-top: 1.5rem;
 }
 
 /* ---------- quotes ---------- */
@@ -506,21 +494,6 @@ mark {
 .watch a {
   display: inline-block;
   padding: 0.35rem 0;
-}
-.watch-hint {
-  font-family: var(--f-body);
-  font-size: 0.85rem;
-  font-style: italic;
-  color: #4a4234;
-}
-.video-frame {
-  margin-bottom: 1.5rem;
-}
-.note-line {
-  margin: 0 0 1rem;
-  font-style: italic;
-  color: #4a4234;
-  max-width: 68ch;
 }
 
 /* ---------- works cited ---------- */

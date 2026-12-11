@@ -19,6 +19,7 @@ import {
   worksCited,
   type Photo,
 } from './content.ts'
+import { deskProps, journal, lake, turntable } from './decor.ts'
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -69,14 +70,14 @@ export function sortKey(mla: string): string {
 }
 
 function figure(p: Photo, opts: { eager?: boolean; className?: string } = {}): string {
-  return `<figure class="photo${opts.className ? ` ${opts.className}` : ''}">
+  return `<figure class="photo reveal${opts.className ? ` ${opts.className}` : ''}">
   <img src="${p.file}" width="${p.width}" height="${p.height}" alt="${esc(p.alt)}" ${opts.eager ? '' : 'loading="lazy" '}decoding="async">
-  <figcaption>${rich(p.caption)} <span class="credit">${rich(p.credit)}</span></figcaption>
+  <figcaption class="credit">${rich(p.credit)}</figcaption>
 </figure>`
 }
 
 function heading(num: number, title: string, subtitle?: string): string {
-  return `<header class="section-head">
+  return `<header class="section-head reveal">
   <p class="section-num">${String(num).padStart(2, '0')}</p>
   <h2>${esc(title)}</h2>${subtitle ? `\n  <p class="section-sub">${esc(subtitle)}</p>` : ''}
 </header>`
@@ -84,28 +85,34 @@ function heading(num: number, title: string, subtitle?: string): string {
 
 function embed(id: string, title: string, start?: number): string {
   const src = `https://www.youtube-nocookie.com/embed/${id}${start ? `?start=${start}` : ''}`
-  return `<div class="video-frame">
+  return `<div class="film reveal"><div class="video-frame">
   <iframe src="${src}" title="${esc(title)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-</div>`
+</div></div>`
 }
 
 function homeSection(): string {
-  return `<section id="home" class="section home" aria-labelledby="home-title">
-  <div class="home__grid">
-    <div class="home__text">
-      <p class="kicker">${esc(course)} · ${esc(project)}</p>
-      <h1 id="home-title"><cite>${esc(book.title)}</cite></h1>
-      <p class="byline">by ${esc(book.author)}</p>
-      <h2 class="members-title">Group Members</h2>
-      <ul class="members">
-        ${groupMembers.map((m) => `<li>${esc(m)}</li>`).join('\n        ')}
-      </ul>
-      <dl class="facts">
-        ${book.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${rich(f.value)}</dd></div>`).join('\n        ')}
-      </dl>
-      <p class="home__start"><a href="#quote-1">Start with Quote 1 &darr;</a></p>
+  return `<section id="home" class="home" aria-labelledby="home-title">
+  <div class="desk">
+    <span class="desk__lamp" aria-hidden="true"></span>
+    <div class="desk__inner">
+      <div class="home__card">
+        <p class="kicker">${esc(course)} · ${esc(project)}</p>
+        <h1 id="home-title"><cite>${esc(book.title)}</cite></h1>
+        <p class="byline">by ${esc(book.author)}</p>
+        <h2 class="members-title">Group Members</h2>
+        <ul class="members">
+          ${groupMembers.map((m) => `<li>${esc(m)}</li>`).join('')}
+        </ul>
+        <dl class="facts">
+          ${book.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${rich(f.value)}</dd></div>`).join('')}
+        </dl>
+      </div>
+      <div class="desk__stage">
+        ${deskProps()}
+        ${journal('opening')}
+        <p class="desk__credit">${rich(cover.credit)}</p>
+      </div>
     </div>
-    ${figure(cover, { eager: true, className: 'photo--cover' })}
   </div>
 </section>`
 }
@@ -115,7 +122,7 @@ function quoteSection(num: number, q: (typeof quotes)[number]): string {
   ${heading(num, q.heading, q.subtitle).replace('<h2>', `<h2 id="${q.id}-title">`)}
   <div class="quote-layout">
     <div class="quote-main">
-      <figure class="quote">
+      <figure class="quote reveal">
         <blockquote><p>${quoteText(q.text)} ${esc(q.citation)}</p></blockquote>
         <figcaption>${esc(q.chapter)}</figcaption>
       </figure>
@@ -133,32 +140,39 @@ function reflectionsSection(num: number): string {
   <div class="reflections">
     ${reflections
       .map(
-        (r, i) => `<article class="note">
+        (r, i) => `<article class="note reveal">
       <h3 class="label">Reflection ${i + 1}</h3>
       <p>${prose(r)}</p>
     </article>`,
       )
       .join('\n    ')}
   </div>
-  ${figure(reflectionsPhoto, { className: 'photo--wide' })}
+  <div class="reflections__art">
+    ${figure(reflectionsPhoto, { className: 'photo--wide' })}
+    ${lake()}
+  </div>
 </section>`
 }
 
 function discussionSection(num: number): string {
   return `<section id="discussion" class="section" aria-labelledby="discussion-title">
   ${heading(num, 'Discussion Question').replace('<h2>', '<h2 id="discussion-title">')}
-  <p class="question">${esc(discussionQuestion)}</p>
+  <p class="question reveal">${esc(discussionQuestion)}</p>
 </section>`
 }
 
 function songSection(num: number): string {
   return `<section id="song" class="section" aria-labelledby="song-title">
   ${heading(num, 'Song Connection').replace('<h2>', '<h2 id="song-title">')}
-  <p class="song-id">“${esc(song.title)}” by ${esc(song.artist)} <span class="song-album">${rich(song.album)}</span></p>
-  <p class="watch"><a href="${song.watchUrl}">Watch “${esc(song.title)}” on YouTube</a> <span class="watch-hint">(use this link if the video below does not load)</span></p>
+  <div class="song-head">
+    ${turntable()}
+    <div>
+      <p class="song-id">“${esc(song.title)}” by ${esc(song.artist)} <span class="song-album">${rich(song.album)}</span></p>
+      <p class="watch"><a href="${song.watchUrl}">Watch “${esc(song.title)}” on YouTube</a></p>
+    </div>
+  </div>
   ${embed(song.videoId, `${song.artist} – ${song.title} (official video)`)}
-  <p class="note-line">${esc(song.note)}</p>
-  <h3 class="label">Explanation</h3>
+  <h3 class="label">Our Interpretation</h3>
   ${song.paragraphs.map((p) => `<p class="analysis">${prose(p)}</p>`).join('\n  ')}
 </section>`
 }
@@ -167,8 +181,7 @@ function videoSection(num: number): string {
   return `<section id="video" class="section" aria-labelledby="video-title">
   ${heading(num, 'Historical Context Video').replace('<h2>', '<h2 id="video-title">')}
   <p class="song-id">“${esc(video.title)}”</p>
-  <p class="note-line">${rich(video.source.replace('PBS NewsHour', '*PBS NewsHour*'))}</p>
-  <p class="watch"><a href="${video.watchUrl}">Watch on YouTube (starts at 1:13)</a> <span class="watch-hint">(use this link if the video below does not load)</span></p>
+  <p class="watch"><a href="${video.watchUrl}">Watch on YouTube (starts at 1:13)</a></p>
   ${embed(video.videoId, video.title, video.start)}
   <div class="quote-layout">
     <div class="quote-main">
@@ -194,6 +207,7 @@ export function renderPage(): string {
   const [q1, q2] = quotes
   return `<a class="skip-link" href="#quote-1">Skip to Quote 1</a>
 <nav class="nav" aria-label="Sections">
+  <span class="progress" aria-hidden="true"></span>
   <ul>
     ${nav.map((n) => `<li><a href="#${n.id}">${esc(n.label)}</a></li>`).join('\n    ')}
   </ul>
@@ -209,6 +223,7 @@ ${videoSection(7)}
 ${worksCitedSection(8)}
 </main>
 <footer class="footer">
+  <div class="footer__book">${journal('closing')}</div>
   <p><cite>${esc(book.title)}</cite> by ${esc(book.author)} · ${esc(course)} · ${esc(project)}</p>
   <p>${groupMembers.map(esc).join(' · ')}</p>
   <p><a href="#home">Back to top</a></p>

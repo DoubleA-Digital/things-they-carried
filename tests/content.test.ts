@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { book, discussionQuestion, groupMembers, nav, quotes, reflections, song, video, worksCited } from '../src/content.ts'
+import { deskProps, journal, lake, turntable } from '../src/decor.ts'
 import { renderPage, sortKey } from '../src/render.ts'
 
 const html = renderPage()
@@ -23,7 +24,7 @@ describe('page structure', () => {
   })
 
   it('ships no scripts and nothing hidden', () => {
-    expect(html).not.toMatch(/<script|data-reveal|opacity:\s*0|hidden/i)
+    expect(html).not.toMatch(/<script|data-reveal|style="[^"]*(opacity|visibility|display)/i)
   })
 
   it('deleted sections are gone', () => {
@@ -92,13 +93,27 @@ describe('works cited', () => {
     expect(all).toContain('watch?v=fJ9rUzIMcZQ')
     expect(all).toContain('watch?v=FaeOVfR2PKk')
     for (const file of ['Operation_Baker', 'soldier_reads_a_letter', 'prisoners_of_war', 'Tim_obrien_2012', 'OL26343141M']) expect(all).toContain(file)
-    const imgs = [...html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1])
-    expect(imgs).toHaveLength(5)
+    const imgs = new Set([...html.matchAll(/<img[^>]* src="([^"]+)"/g)].map((m) => m[1]))
+    expect(imgs.size).toBe(5)
   })
 
   it('every image has dimensions and alt text; below-fold images are lazy', () => {
     const imgs = [...html.matchAll(/<img [^>]+>/g)].map((m) => m[0])
-    for (const img of imgs) expect(img).toMatch(/width="\d+" height="\d+" alt="[^"]+"/)
-    expect(imgs.filter((i) => i.includes('loading="lazy"'))).toHaveLength(imgs.length - 1)
+    for (const img of imgs) expect(img).toMatch(/width="\d+" height="\d+" alt="/)
+    // Only the decorative desk polaroid has empty alt; the opening scene's two images load eagerly.
+    expect(imgs.filter((i) => i.includes('alt=""'))).toHaveLength(1)
+    expect(imgs.filter((i) => !i.includes('loading="lazy"'))).toHaveLength(2)
+  })
+})
+
+describe('animations are enhancements only', () => {
+  it('decorations add no words beyond the provided content', () => {
+    const words = [journal('opening'), journal('closing'), deskProps(), turntable(), lake()]
+      .join(' ')
+      .replace(/<[^>]+>/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean)
+    const allowed = [book.title, book.author, ...groupMembers].join(' ')
+    for (const w of words) expect(allowed).toContain(w)
   })
 })

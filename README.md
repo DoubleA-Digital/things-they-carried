@@ -7,6 +7,12 @@ It is a static site. The page is rendered to plain HTML at build time and ships 
 so every paragraph, image, link, and citation shows up even on old or locked-down school computers.
 Stack: TypeScript + Vite, plain CSS, self-hosted fonts with system fallbacks.
 
+The look comes from CSS only: a desk scene where the field journal opens on load, desk props, polaroid photos,
+a highlighter that sweeps across the quotes, a spinning record player, a lake with a car circling it, a film-strip
+video frame, a reading progress bar, and a journal that closes at the end of the page. Each one is an enhancement:
+its normal state is the finished look, so with reduced motion, an older browser, or animations off, the page
+simply shows the final scene. Scroll-linked effects need Chrome/Edge 115 or newer; older browsers skip them.
+
 ---
 
 ## 1. Edit content

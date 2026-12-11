@@ -5,7 +5,6 @@
 import {
   book,
   course,
-  cover,
   discussionQuestion,
   groupMembers,
   italicTitles,
@@ -110,7 +109,6 @@ function homeSection(): string {
       <div class="desk__stage">
         ${deskProps()}
         ${journal('opening')}
-        <p class="desk__credit">${rich(cover.credit)}</p>
       </div>
     </div>
   </div>
